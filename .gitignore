@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+vo/p_*.mp3
+vo/p_*.wav
+vo/scene_*.wav
+.hyperframes/
+*.mp4
+!assets/demo.mp4

@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:'Archivo';src:url('fonts/Archivo-100_900.woff2') format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-500.woff2') format('woff2');font-weight:500;font-display:block}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono-700.woff2') format('woff2');font-weight:700;font-display:block}
+  :root{--bg:#0A0C10;--ink:#F2F4F7;--mute:#7D8696;--line:#232833;--blue:#0866FF;--blue2:#4C8DFF;--dim:#222833}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;background:var(--bg);overflow:hidden}
+  #stage{position:relative;width:1080px;height:1920px;background:var(--bg);font-family:'Archivo',sans-serif;color:var(--ink)}
+  .glow{position:absolute;inset:0;background:radial-gradient(700px 700px at 30% 42%, rgba(8,102,255,.14), transparent 70%);pointer-events:none}
+  .scene{position:absolute;inset:0;width:1080px;height:1920px}
+  .sc{width:100%;height:100%;padding:300px 230px 480px 88px;display:flex;flex-direction:column;justify-content:center;gap:36px}
+  .kick{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:30px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+  .kick b{color:var(--blue2)}
+  .h{font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+  .h1{font-size:132px}
+  .h2{font-size:104px}
+  .h3{font-size:84px}
+  .blue{color:var(--blue2)}
+  .sub{font-size:44px;line-height:1.25;color:#C9CED8;font-weight:500;max-width:760px}
+  .src{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--mute);letter-spacing:.04em;line-height:1.5}
+  .handle{position:absolute;left:88px;top:250px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:26px;letter-spacing:.1em;color:var(--mute)}
+  /* flow */
+  .flow{display:flex;flex-direction:column;gap:22px}
+  .node{border:3px solid var(--line);padding:26px 30px;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+  .node .t{font-weight:900;font-stretch:75%;font-size:64px;text-transform:uppercase}
+  .node .d{font-family:'JetBrains Mono',monospace;font-size:24px;color:var(--mute);text-align:right;max-width:380px;line-height:1.35}
+  .node.hl{border-color:var(--blue);background:rgba(8,102,255,.10)}
+  .arrow{font-family:'JetBrains Mono',monospace;font-size:40px;color:var(--blue2);padding-left:30px;line-height:1}
+  /* fees */
+  .fees{display:flex;gap:28px}
+  .fee{flex:1;border-top:6px solid var(--blue);padding-top:22px}
+  .fee .n{font-weight:900;font-stretch:75%;font-size:190px;line-height:.9;font-variant-numeric:tabular-nums}
+  .fee .l{font-size:34px;line-height:1.25;color:#C9CED8;margin-top:14px}
+  .fee.b{border-top-color:var(--ink)}
+  /* dots */
+  .grid{display:grid;grid-template-columns:repeat(10,62px);gap:13px}
+  .dot{width:62px;height:62px;border-radius:50%;background:var(--dim)}
+  .dot.l{background:#8A3442}
+  .dot.w{background:var(--blue)}
+  .legend{display:flex;flex-direction:column;gap:14px;font-size:36px;font-weight:600}
+  .legend span{display:inline-block;width:28px;height:28px;border-radius:50%;margin-right:16px;vertical-align:-3px}
+</style>
+</head>
+<body>
+<div id="stage" data-composition-id="root" data-start="0" data-duration="35.5" data-width="1080" data-height="1920">
+  <div class="glow"></div>
+  <audio id="vo" data-start="0" data-duration="35.5" data-track-index="5" data-volume="1" src="vo/voiceover.mp3"></audio>
+  <div class="handle">@CAPT.ADS · VC 101</div>
+
+  <!-- S1 HOOK -->
+  <div id="s1" class="scene clip" data-start="0" data-duration="4.96" data-track-index="1">
+    <div class="sc">
+      <div class="kick s1a"><b>●</b> Venture capital 101</div>
+      <div class="h h1 s1b">Setengah investasi VC itu <span class="blue">rugi.</span></div>
+      <div class="sub s1c">Tapi mereka tetap kaya. Kok bisa?</div>
+    </div>
+  </div>
+
+  <!-- S2 LP GP STARTUP -->
+  <div id="s2" class="scene clip" data-start="4.51" data-duration="7.45" data-track-index="2">
+    <div class="sc">
+      <div class="kick s2k">01 · Duit siapa?</div>
+      <div class="h h3 s2h">VC ngelola <span class="blue">duit orang lain.</span></div>
+      <div class="flow">
+        <div class="node s2n1"><div class="t">LP</div><div class="d">dana pensiun, endowment, orang kaya</div></div>
+        <div class="arrow s2a1">↓</div>
+        <div class="node hl s2n2"><div class="t">Fund VC</div><div class="d">dikelola GP: milih &amp; dampingi startup</div></div>
+        <div class="arrow s2a2">↓</div>
+        <div class="node s2n3"><div class="t">Startup</div><div class="d">dapat modal, kasih saham</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S3 2 & 20 -->
+  <div id="s3" class="scene clip" data-start="11.51" data-duration="5.86" data-track-index="1">
+    <div class="sc">
+      <div class="kick s3k">02 · Cara VC dibayar</div>
+      <div class="h h3 s3h">Model umumnya: <span class="blue">2 &amp; 20.</span></div>
+      <div class="fees">
+        <div class="fee s3f1"><div class="n">2%</div><div class="l">fee kelola dana, per tahun</div></div>
+        <div class="fee b s3f2"><div class="n">20%</div><div class="l">bagian dari profit (carry)</div></div>
+      </div>
+      <div class="src s3s">Umum dipakai, bukan aturan baku. Tiap fund bisa beda.</div>
+    </div>
+  </div>
+
+  <!-- S4 POWER LAW -->
+  <div id="s4" class="scene clip" data-start="16.92" data-duration="10.18" data-track-index="2">
+    <div class="sc" style="gap:30px">
+      <div class="kick s4k">03 · Kenapa rugi gak masalah</div>
+      <div class="h h3 s4h">Dari 100 investasi:</div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">
+        <div class="s4l1"><span style="background:#8A3442"></span>±50 balik modal pun nggak</div>
+        <div class="s4l2"><span style="background:var(--blue)"></span><b class="blue">6</b> jadi 10x+ → <b class="blue">60%</b> total return</div>
+      </div>
+      <div class="src s4s">Data Horsley Bridge, ±7.000 investasi 1985–2014 (via a16z &amp; Benedict Evans)</div>
+    </div>
+  </div>
+
+  <!-- S5 TAKEAWAY -->
+  <div id="s5" class="scene clip" data-start="26.65" data-duration="5.08" data-track-index="1">
+    <div class="sc">
+      <div class="kick s5k">Intinya</div>
+      <div class="h h2 s5h">VC gak nyari yang <span style="color:var(--mute)">aman.</span></div>
+      <div class="h h2 s5h2">VC nyari yang bisa <span class="blue">10x.</span></div>
+      <div class="sub s5s">Satu pemenang besar nutup semua yang gagal.</div>
+    </div>
+  </div>
+
+  <!-- S6 CTA -->
+  <div id="s6" class="scene clip" data-start="31.28" data-duration="4.22" data-track-index="2">
+    <div class="sc">
+      <div class="kick s6k">Next · Part 2</div>
+      <div class="h h3 s6h">Pre-seed → Seed → <span class="blue">Series A.</span></div>
+      <div class="sub s6s">Follow @capt.ads biar gak ketinggalan. Simpan buat dibaca ulang.</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script>
+  // build 100 dots: 50 losers (red-ish), 6 winners (blue), rest neutral — deterministic layout
+  (function(){
+    const g=document.getElementById('grid');
+    const winners=new Set([7,23,38,52,71,86]);
+    const losers=new Set();
+    // first 50 non-winner indices in a fixed scattered order
+    let k=0;
+    for(let i=0;i<100 && losers.size<50;i++){ const j=(i*37)%100; if(!winners.has(j)) losers.add(j); }
+    for(let i=0;i<100;i++){ const d=document.createElement('div'); d.className='dot'; d.dataset.i=i;
+      if(winners.has(i)) d.dataset.w='1'; else if(losers.has(i)) d.dataset.l='1'; g.appendChild(d);} 
+  })();
+
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  const T=0.45;
+  const S=[0, 4.51, 11.51, 16.92, 26.65, 31.28];
+  function push(outSel,inSel,at){
+    tl.fromTo(inSel,{y:220,opacity:0},{y:0,opacity:1,duration:T,ease:'power3.out'},at);
+    tl.to(outSel,{y:-220,opacity:0,duration:T,ease:'power3.in'},at);
+  }
+  let b=S[0];
+  tl.from('.s1a',{opacity:0,x:-40,duration:.4,ease:'power2.out'},b+0.1)
+    .from('.s1b',{opacity:0,y:80,duration:.6,ease:'expo.out'},b+0.15)
+    .from('.s1b .blue',{scale:1.3,transformOrigin:'0% 80%',duration:.5,ease:'back.out(2)'},b+1.45)
+    .from('.s1c',{opacity:0,y:30,duration:.5,ease:'power3.out'},b+2.22);
+  b=S[1]; push('#s1','#s2',b);
+  tl.from('.s2k',{opacity:0,x:-30,duration:.4,ease:'power2.out'},b+0.25)
+    .from('.s2h',{opacity:0,y:50,duration:.55,ease:'expo.out'},b+0.3)
+    .from('.s2n1',{opacity:0,x:-80,duration:.45,ease:'power3.out'},b+2.02)
+    .from('.s2a1',{opacity:0,y:-20,duration:.3,ease:'sine.out'},b+4.23)
+    .from('.s2n2',{opacity:0,x:-80,duration:.45,ease:'power3.out'},b+4.53)
+    .from('.s2a2',{opacity:0,y:-20,duration:.3,ease:'sine.out'},b+5.28)
+    .from('.s2n3',{opacity:0,x:-80,duration:.45,ease:'power3.out'},b+5.58);
+  b=S[2]; push('#s2','#s3',b);
+  tl.from('.s3k',{opacity:0,x:-30,duration:.4,ease:'power2.out'},b+0.25)
+    .from('.s3h',{opacity:0,y:50,duration:.55,ease:'expo.out'},b+1.55)
+    .from('.s3f1',{opacity:0,y:120,duration:.6,ease:'back.out(1.6)'},b+2.81)
+    .from('.s3f2',{opacity:0,y:120,duration:.6,ease:'back.out(1.6)'},b+3.95)
+    .from('.s3s',{opacity:0,duration:.5,ease:'sine.out'},b+4.95);
+  b=S[3]; push('#s3','#s4',b);
+  tl.from('.s4k',{opacity:0,x:-30,duration:.4,ease:'power2.out'},b+0.25)
+    .from('.s4h',{opacity:0,y:50,duration:.5,ease:'expo.out'},b+1.07)
+    .from('#grid .dot',{scale:0,duration:.35,ease:'back.out(2)',stagger:{each:.008,from:'start'}},b+1.27)
+    .to('#grid .dot[data-l]',{backgroundColor:'#8A3442',duration:.3,ease:'sine.inOut',stagger:.012},b+2.8099999999999996)
+    .from('.s4l1',{opacity:0,x:-40,duration:.45,ease:'power3.out'},b+3.65)
+    .to('#grid .dot[data-w]',{backgroundColor:'#0866FF',scale:1.18,duration:.35,ease:'back.out(3)',stagger:.1},b+5.3100000000000005)
+    .from('.s4l2',{opacity:0,x:-40,duration:.45,ease:'power3.out'},b+6.31)
+    .from('.s4s',{opacity:0,duration:.5,ease:'sine.out'},b+7.59);
+  b=S[4]; push('#s4','#s5',b);
+  tl.from('.s5k',{opacity:0,x:-30,duration:.4,ease:'power2.out'},b+0.25)
+    .from('.s5h',{opacity:0,y:60,duration:.55,ease:'expo.out'},b+1.12)
+    .from('.s5h2',{opacity:0,y:60,duration:.55,ease:'expo.out'},b+2.68)
+    .from('.s5h2 .blue',{scale:1.4,transformOrigin:'0% 80%',duration:.5,ease:'back.out(2.2)'},b+3.7800000000000002)
+    .from('.s5s',{opacity:0,y:24,duration:.5,ease:'power3.out'},b+4.18);
+  b=S[5]; push('#s5','#s6',b);
+  tl.from('.s6k',{opacity:0,x:-30,duration:.4,ease:'power2.out'},b+0.25)
+    .from('.s6h',{opacity:0,y:50,duration:.55,ease:'expo.out'},b+0.3)
+    .from('.s6s',{opacity:0,y:24,duration:.5,ease:'power3.out'},b+2.22)
+    .to('#s6',{opacity:0,duration:.4,ease:'sine.in'},35.05);
+  window.__timelines["root"] = tl;
+</script>
+</body>
+</html>
